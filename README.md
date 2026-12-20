@@ -63,7 +63,8 @@
 
 Запуск: `python -m context_builder.cli "ноутбук до 60 тысяч"`.
 
-Оценка: `python evaluation/run_eval.py`.
+Оценка: `python evaluation/run_eval.py`. 
+Результаты замеров и выводы: `evaluation/results.md`.
 
 **Не входит:**
 - Интеграция с реальным магазином / CRM.
