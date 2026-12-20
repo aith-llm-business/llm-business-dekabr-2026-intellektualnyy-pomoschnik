@@ -1,0 +1,9 @@
+[
+  {"id": "SKU-N1000", "name": "Lenovo IdeaPad 3 #1", "category": "ноутбук", "price": 54990, "in_stock": true, "description": "15.6 дюйма, 8 ГБ RAM, 512 ГБ SSD, для учёбы и офиса", "features": ["ssd", "8gb"]},
+  {"id": "SKU-N1001", "name": "ASUS Vivobook 15 #2", "category": "ноутбук", "price": 57990, "in_stock": true, "description": "14 дюймов, 16 ГБ RAM, 512 ГБ SSD, лёгкий корпус", "features": ["ssd", "16gb"]},
+  {"id": "SKU-S1002", "name": "Samsung Galaxy A54 #1", "category": "смартфон", "price": 29990, "in_stock": true, "description": "Камера 50 МП, 6.4 дюйма, 128 ГБ", "features": ["camera", "5g"]},
+  {"id": "SKU-H1003", "name": "TWS Xiaomi #1", "category": "наушники", "price": 2990, "in_stock": true, "description": "Беспроводные наушники, Bluetooth 5.3, до 20 часов", "features": ["bluetooth", "tws"]},
+  {"id": "SKU-M1004", "name": "Dell 27 #1", "category": "монитор", "price": 23990, "in_stock": true, "description": "27 дюймов, IPS, 75 Гц", "features": ["27", "ips"]},
+  {"id": "SKU-K1005", "name": "Redragon K552 #1", "category": "клавиатура", "price": 4990, "in_stock": true, "description": "Механические переключатели, подсветка", "features": ["mechanical", "rgb"]},
+  {"id": "SKU-W1006", "name": "Logitech M185 #1", "category": "мышь", "price": 1490, "in_stock": true, "description": "Беспроводная мышь, 1000 DPI", "features": ["wireless"]}
+]
