@@ -1,0 +1,71 @@
+{
+  "prices_date": "2026-12-28",
+  "prices_source": "https://openrouter.ai/api/v1/models/<id>/endpoints",
+  "settings": {
+    "temperature": 0,
+    "max_tokens_matcher": 700,
+    "max_tokens_explainer": 700,
+    "timeout_s": 60,
+    "service_tier": "default (стандартный уровень; flex-эндпоинты дешевле на 20%, но с низким приоритетом)",
+    "validation_attempts": 3,
+    "transport_tries": 3,
+    "response_format": "не используется: JSON задаётся промптом, чтобы настройки совпадали у всех моделей"
+  },
+  "models": {
+    "gpt-oss-20b": {
+      "id": "openai/gpt-oss-20b",
+      "provider_name": "CoreWeave",
+      "provider_tag": "coreweave/fp4",
+      "quantization": "fp4 (родная квантизация весов MXFP4)",
+      "reasoning": {
+        "effort": "low"
+      },
+      "price_in_usd_per_mtok": 0.03,
+      "price_out_usd_per_mtok": 0.13,
+      "price_cache_read_usd_per_mtok": 0.03,
+      "open_weights": true,
+      "weights_url": "https://huggingface.co/openai/gpt-oss-20b",
+      "license": "Apache-2.0",
+      "tariff_url": "https://openrouter.ai/openai/gpt-oss-20b"
+    },
+    "mistral-small-3.2-24b": {
+      "id": "mistralai/mistral-small-3.2-24b-instruct",
+      "provider_name": "DeepInfra",
+      "provider_tag": "deepinfra/fp8",
+      "quantization": "fp8",
+      "price_in_usd_per_mtok": 0.075,
+      "price_out_usd_per_mtok": 0.2,
+      "price_cache_read_usd_per_mtok": null,
+      "open_weights": true,
+      "weights_url": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "license": "Apache-2.0",
+      "tariff_url": "https://openrouter.ai/mistralai/mistral-small-3.2-24b-instruct"
+    },
+    "llama-3.1-8b": {
+      "id": "meta-llama/llama-3.1-8b-instruct",
+      "provider_name": "DeepInfra",
+      "provider_tag": "deepinfra/fp8",
+      "quantization": "fp8",
+      "price_in_usd_per_mtok": 0.02,
+      "price_out_usd_per_mtok": 0.04,
+      "price_cache_read_usd_per_mtok": null,
+      "open_weights": true,
+      "weights_url": "https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "license": "Llama 3.1 Community License",
+      "tariff_url": "https://openrouter.ai/meta-llama/llama-3.1-8b-instruct"
+    },
+    "nova-micro": {
+      "id": "amazon/nova-micro-v1",
+      "provider_name": "Amazon Bedrock",
+      "provider_tag": "amazon-bedrock",
+      "quantization": "не раскрывается",
+      "price_in_usd_per_mtok": 0.035,
+      "price_out_usd_per_mtok": 0.14,
+      "price_cache_read_usd_per_mtok": null,
+      "open_weights": false,
+      "weights_url": null,
+      "license": "проприетарная, доступна только через Amazon Bedrock",
+      "tariff_url": "https://openrouter.ai/amazon/nova-micro-v1"
+    }
+  }
+}
