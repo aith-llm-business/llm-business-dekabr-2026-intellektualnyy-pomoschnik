@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-28",
+  "currency": "RUB",
+  "usd_rub": {
+    "value": 81.904,
+    "source": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=28/12/2026",
+    "note": "официальный курс ЦБ РФ, действующий на 28.12.2026 (установлен с 26.12.2026)"
+  },
+  "openrouter_fee": {
+    "share": 0.055,
+    "source": "https://openrouter.ai/docs/faq#pricing-and-fees",
+    "note": "комиссия 5,5% при пополнении баланса картой (минимум $0.80); тарифы провайдеров передаются без наценки"
+  },
+  "tasks_per_month": {
+    "value": 30000,
+    "note": "допущение по процессу из чекпоинта 1: 300 000 визитов в месяц, 10% покупателей обращаются к помощнику; в README числа нет"
+  },
+  "api_fixed_rub_per_month": {
+    "app_hosting": {
+      "value": 1080,
+      "source": "https://timeweb.com/ru/services/vds/",
+      "note": "облачный сервер Cloud MSK 50 (2 vCPU, 4 ГБ, 50 ГБ NVMe) для приложения и сборки контекста; у OpenRouter абонентской платы нет"
+    }
+  },
+  "server": {
+    "model": "openai/gpt-oss-20b",
+    "hardware": {
+      "description": "Huawei DP2210, 1× NVIDIA RTX 4090 24 ГБ, Intel Xeon Platinum 8368, 8×64 ГБ DDR4",
+      "price_usd": 9475,
+      "source": "https://serverict.com/servers-gpu/huawei/huawei-rtx-4090-nvidia/",
+      "note": "цена «от $9 475», в рублях по курсу ЦБ на день оплаты; страница проверена 28.12.2026"
+    },
+    "lifetime_months": 36,
+    "colocation": {
+      "rub_per_month": 19500,
+      "setup_rub": 5000,
+      "source": "https://www.whtop.com/plans/reg.ru/143662",
+      "note": "Reg.ru, 4U в дата-центре Tier III в Москве, порт 100 Мбит/с; лимит мощности в описании не указан, поэтому электричество считаем отдельно"
+    },
+    "maintenance": {
+      "rub_per_month": 10000,
+      "note": "допущение: 4 часа инженера в месяц по 2 500 ₽ (обновления, мониторинг, замена комплектующих)"
+    },
+    "electricity": {
+      "rub_per_kwh": 10,
+      "idle_kw": 0.15,
+      "load_kw": 0.60,
+      "source": "https://www.novostroy-m.ru/novosti/v_2026_godu_plata",
+      "note": "допущение: 10 ₽/кВт·ч (для населения Москвы в 2026 году — свыше 9 ₽, тариф для бизнеса не найден); 0,15 кВт в простое, 0,60 кВт под нагрузкой (RTX 4090 — 450 Вт плюс платформа)"
+    },
+    "memory": {
+      "weights_gb": 14,
+      "vram_gb": 24,
+      "sources": [
+        "https://huggingface.co/openai/gpt-oss-20b",
+        "https://modelfit.io/blog/gpt-oss-20b-vram-requirements/",
+        "https://developers.openai.com/cookbook/articles/gpt-oss/run-vllm"
+      ],
+      "note": "веса в родной квантизации MXFP4 занимают около 14 ГБ, модель рассчитана на 16 ГБ памяти; 24 ГБ оставляют около 8 ГБ на кэш контекста параллельных запросов"
+    },
+    "throughput": {
+      "output_tokens_per_s": 1000,
+      "input_tokens_per_s": 10000,
+      "published": [
+        {"value": "2 707 ток/с суммарно при 64 одновременных пользователях, gpt-oss-20b MXFP4, RTX 4090", "source": "https://dev.to/fastgpu/self-hosting-gpt-oss-20b-gpt-oss-120b-muse-glimmer-15-30b-vllm-speed-cloud-gpu-cost-2027-1k9o"},
+        {"value": "2 843 ток/с при 16 запросах в секунду, Llama-3-8B, vLLM 0.8.5, 1× RTX 4090", "source": "https://github.com/IOG-Foundation/llm-inference-benchmarks"},
+        {"value": "190–225 ток/с в один поток, gpt-oss-20b MXFP4, RTX 4090, llama.cpp", "source": "https://runaihome.com/blog/gpt-oss-20b-local-ai-hardware-guide-2026/"}
+      ],
+      "note": "допущение: 1 000 выходных токенов в секунду суммарно — в 2,7 раза ниже опубликованного пика, чтобы время ответа оставалось приемлемым; обработка входа принята в 10 раз быстрее генерации"
+    },
+    "load_profile": {
+      "peak_hour_share_of_day": 0.10,
+      "target_utilization_at_peak": 0.70,
+      "days_per_month": 30,
+      "hours_per_month": 730,
+      "note": "допущение: сервер работает круглосуточно, на пиковый час приходится 10% суточных запросов, в пик загружаем сервер не более чем на 70%, чтобы не росла очередь"
+    },
+    "external_services_rub_per_month": {
+      "value": 0,
+      "note": "поиск по каталогу локальный (TF-IDF), платных внешних сервисов в пайплайне нет; приложение работает на том же сервере"
+    }
+  }
+}

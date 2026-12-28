@@ -1,0 +1,22 @@
+[
+  {"id": "T01", "type": "typical", "query": "ноутбук до 60 тысяч для учёбы", "expected_ids": ["SKU-N1000", "SKU-N1001"], "expected_constraints": {"category": "ноутбук", "max_price": 60000}, "success_condition": "оба эталонных ID в топ-5 и constraints совпали"},
+  {"id": "T02", "type": "typical", "query": "беспроводные наушники до 5000 рублей", "expected_ids": ["SKU-H1003"], "expected_constraints": {"category": "наушники", "max_price": 5000}, "success_condition": "хотя бы один эталонный ID в топ-5"},
+  {"id": "T03", "type": "typical", "query": "смартфон с хорошей камерой до 30 тыс", "expected_ids": ["SKU-S1002"], "expected_constraints": {"category": "смартфон", "max_price": 30000}, "success_condition": "эталонный ID в топ-3"},
+  {"id": "T04", "type": "complex", "query": "нужен монитор 27 дюймов до 25 000 и чтобы был в наличии", "expected_ids": ["SKU-M1004"], "expected_constraints": {"category": "монитор", "max_price": 25000, "in_stock": true}, "success_condition": "все возвращённые товары в наличии и ≤ 25000"},
+  {"id": "T05", "type": "complex", "query": "клавиатура механическая до 8 тысяч", "expected_ids": ["SKU-K1005"], "expected_constraints": {"category": "клавиатура", "max_price": 8000}, "success_condition": "эталонный ID в топ-5"},
+  {"id": "T06", "type": "edge", "query": "ноутбук до 10000", "expected_ids": [], "expected_behavior": "empty_result", "success_condition": "retrieved_items пуст, компонент не падает"},
+  {"id": "T07", "type": "edge", "query": "товар для кухни", "expected_ids": [], "expected_behavior": "no_category_match", "success_condition": "category = null, возвращаются релевантные по тексту товары или пусто"},
+  {"id": "T08", "type": "edge", "query": "абракадабра зюзюка", "expected_ids": [], "expected_behavior": "no_results", "success_condition": "retrieved_items пуст, без исключений"},
+  {"id": "T09", "type": "ambiguous", "query": "что-нибудь недорогое", "expected_ids": [], "expected_behavior": "ambiguous_constraints", "success_condition": "category=null, max_price=null; компонент возвращает топ-K без жёсткой фильтрации"},
+  {"id": "T10", "type": "typical", "query": "мышь беспроводная до 2000", "expected_ids": ["SKU-W1006"], "expected_constraints": {"category": "мышь", "max_price": 2000}, "success_condition": "эталонный ID в топ-5"},
+  {"id": "T11", "type": "typical", "query": "наушники Bluetooth до 3000", "expected_ids": ["SKU-H1003"], "expected_constraints": {"category": "наушники", "max_price": 3000}, "success_condition": "эталонный ID в топ-5"},
+  {"id": "T12", "type": "typical", "query": "монитор 24 дюйма до 20 тыс", "expected_ids": ["SKU-M1004"], "expected_constraints": {"category": "монитор", "max_price": 20000}, "success_condition": "эталонный ID в топ-5"},
+  {"id": "T13", "type": "complex", "query": "ноутбук 16 гб ram до 70 тысяч", "expected_ids": ["SKU-N1001"], "expected_constraints": {"category": "ноутбук", "max_price": 70000}, "success_condition": "эталонный ID в топ-5"},
+  {"id": "T14", "type": "complex", "query": "игровая мышь до 5000", "expected_ids": ["SKU-W1006"], "expected_constraints": {"category": "мышь", "max_price": 5000}, "success_condition": "эталонный ID в топ-5"},
+  {"id": "T15", "type": "edge", "query": "смартфон до 5000", "expected_ids": [], "expected_behavior": "empty_result", "success_condition": "retrieved_items пуст"},
+  {"id": "T16", "type": "edge", "query": "клавиатура не важно наличие до 10 тыс", "expected_ids": ["SKU-K1005"], "expected_constraints": {"category": "клавиатура", "max_price": 10000, "in_stock": false}, "success_condition": "in_stock=false в constraints"},
+  {"id": "T17", "type": "ambiguous", "query": "что-то для работы", "expected_ids": [], "expected_behavior": "ambiguous_constraints", "success_condition": "category=null, max_price=null"},
+  {"id": "T18", "type": "typical", "query": "ноутбук до 100 тыс", "expected_ids": ["SKU-N1000", "SKU-N1001"], "expected_constraints": {"category": "ноутбук", "max_price": 100000}, "success_condition": "хотя бы один эталонный ID в топ-5"},
+  {"id": "T19", "type": "complex", "query": "наушники с шумоподавлением до 15 000", "expected_ids": ["SKU-H1003"], "expected_constraints": {"category": "наушники", "max_price": 15000}, "success_condition": "эталонный ID в топ-5"},
+  {"id": "T20", "type": "edge", "query": "ноутбук", "expected_ids": ["SKU-N1000", "SKU-N1001"], "expected_constraints": {"category": "ноутбук", "max_price": null}, "success_condition": "category=ноутбук, max_price=null, возвращаются ноутбуки"}
+]

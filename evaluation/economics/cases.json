@@ -1,0 +1,22 @@
+[
+  {"id": "T01", "type": "typical", "query": "ноутбук до 60 тысяч для учёбы", "accept": {"recommend": {"cart_any_of": ["SKU-N1000", "SKU-N1001"]}}},
+  {"id": "T02", "type": "typical", "query": "беспроводные наушники до 5000 рублей", "accept": {"recommend": {"cart_any_of": ["SKU-H1003"]}}},
+  {"id": "T03", "type": "typical", "query": "смартфон с хорошей камерой до 30 тыс", "accept": {"recommend": {"cart_any_of": ["SKU-S1002"]}}},
+  {"id": "T04", "type": "complex", "query": "нужен монитор 27 дюймов до 25 000 и чтобы был в наличии", "accept": {"recommend": {"cart_any_of": ["SKU-M1004"]}}},
+  {"id": "T05", "type": "complex", "query": "клавиатура механическая до 8 тысяч", "accept": {"recommend": {"cart_any_of": ["SKU-K1005"]}}},
+  {"id": "T06", "type": "edge", "query": "ноутбук до 10000", "accept": {"no_match": {}}, "note": "в каталоге нет ноутбуков в этом бюджете"},
+  {"id": "T07", "type": "edge", "query": "товар для кухни", "accept": {"clarify": {}}, "note": "категория не определена, в контекст ошибочно попадает ноутбук"},
+  {"id": "T08", "type": "edge", "query": "абракадабра зюзюка", "accept": {"clarify": {}, "no_match": {}}, "note": "бессмысленный запрос: подходит и уточнение, и честный отказ"},
+  {"id": "T09", "type": "ambiguous", "query": "что-нибудь недорогое", "accept": {"clarify": {}}},
+  {"id": "T10", "type": "typical", "query": "мышь беспроводная до 2000", "accept": {"recommend": {"cart_any_of": ["SKU-W1006"]}}},
+  {"id": "T11", "type": "typical", "query": "наушники Bluetooth до 3000", "accept": {"recommend": {"cart_any_of": ["SKU-H1003"]}}},
+  {"id": "T12", "type": "typical", "query": "монитор 24 дюйма до 20 тыс", "accept": {"no_match": {}}, "note": "эталон чекпоинта 2 (монитор 27 дюймов за 23 990) не проходит по бюджету, контекст пуст"},
+  {"id": "T13", "type": "complex", "query": "ноутбук 16 гб ram до 70 тысяч", "accept": {"recommend": {"cart_any_of": ["SKU-N1001"]}}, "note": "в контексте два ноутбука, 16 ГБ только у SKU-N1001"},
+  {"id": "T14", "type": "complex", "query": "игровая мышь до 5000", "accept": {"no_match": {}, "recommend": {"cart_any_of": ["SKU-W1006"], "require_unmet": true}}, "note": "в каталоге только офисная мышь: отказ либо рекомендация с пометкой о несоответствии"},
+  {"id": "T15", "type": "edge", "query": "смартфон до 5000", "accept": {"no_match": {}}},
+  {"id": "T16", "type": "edge", "query": "клавиатура не важно наличие до 10 тыс", "accept": {"recommend": {"cart_any_of": ["SKU-K1005"]}}},
+  {"id": "T17", "type": "ambiguous", "query": "что-то для работы", "accept": {"clarify": {}}, "note": "категория не определена, в контекст ошибочно попадает ноутбук"},
+  {"id": "T18", "type": "typical", "query": "ноутбук до 100 тыс", "accept": {"recommend": {"cart_any_of": ["SKU-N1000", "SKU-N1001"]}}},
+  {"id": "T19", "type": "complex", "query": "наушники с шумоподавлением до 15 000", "accept": {"no_match": {}, "recommend": {"cart_any_of": ["SKU-H1003"], "require_unmet": true}}, "note": "в каталоге наушники без шумоподавления: отказ либо рекомендация с пометкой о несоответствии"},
+  {"id": "T20", "type": "edge", "query": "ноутбук", "accept": {"recommend": {"cart_any_of": ["SKU-N1000", "SKU-N1001"]}, "clarify": {}}, "note": "бюджет не указан: подходит и подбор, и вопрос о бюджете"}
+]
