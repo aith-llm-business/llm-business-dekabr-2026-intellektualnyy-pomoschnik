@@ -1,0 +1,164 @@
+{
+  "usd_rub": 81.904,
+  "fee": 0.055,
+  "tasks_per_month": 30000,
+  "api_fixed_rub": 1080,
+  "models": {
+    "gpt-oss-20b": {
+      "n_runs": 60,
+      "time_q": [
+        1.4513500000000001,
+        1.79817,
+        1.9295199999999997
+      ],
+      "time_p95_ci": [
+        1.7489799999999998,
+        2.027975
+      ],
+      "input_q": [
+        823.0,
+        929.2,
+        940.4
+      ],
+      "output_q": [
+        163.0,
+        220.1,
+        238.0
+      ],
+      "total_q": [
+        988.5,
+        1150.1000000000001,
+        1178.25
+      ],
+      "model_id": "openai/gpt-oss-20b",
+      "solved": 54,
+      "cost_usd": 0.0024336600000000003,
+      "cost_usd_reported": 0.0024336600000000003,
+      "cost_rub": 0.2102894455152,
+      "cost_per_solved_rub": 0.0038942489910222225,
+      "input_tokens_per_solved": 823.6111111111111,
+      "output_tokens_per_solved": 156.61111111111111,
+      "calls_per_solved": 1.8333333333333333,
+      "monthly_variable_rub": 116.82746973066668,
+      "monthly_budget_rub": 1196.8274697306667,
+      "full_cost_per_task_rub": 0.03989424899102222
+    },
+    "mistral-small-3.2-24b": {
+      "n_runs": 60,
+      "time_q": [
+        3.3111499999999996,
+        8.19614,
+        8.833239999999995
+      ],
+      "time_p95_ci": [
+        7.509134999999998,
+        10.687709999999994
+      ],
+      "input_q": [
+        841.0,
+        996.2,
+        998.3
+      ],
+      "output_q": [
+        151.0,
+        194.60000000000002,
+        208.0
+      ],
+      "total_q": [
+        995.0,
+        1189.0,
+        1198.3
+      ],
+      "model_id": "mistralai/mistral-small-3.2-24b-instruct",
+      "solved": 57,
+      "cost_usd": 0.005014725,
+      "cost_usd_reported": 0.005014725,
+      "cost_rub": 0.433315968402,
+      "cost_per_solved_rub": 0.007602034533368421,
+      "input_tokens_per_solved": 809.5263157894736,
+      "output_tokens_per_solved": 136.31578947368422,
+      "calls_per_solved": 1.736842105263158,
+      "monthly_variable_rub": 228.06103600105263,
+      "monthly_budget_rub": 1308.0610360010526,
+      "full_cost_per_task_rub": 0.04360203453336842
+    },
+    "llama-3.1-8b": {
+      "n_runs": 60,
+      "time_q": [
+        1.7374999999999998,
+        3.30846,
+        4.688069999999999
+      ],
+      "time_p95_ci": [
+        3.194279999999999,
+        5.077109999999999
+      ],
+      "input_q": [
+        944.0,
+        1207.0,
+        1255.1499999999978
+      ],
+      "output_q": [
+        107.0,
+        221.00000000000003,
+        240.39999999999992
+      ],
+      "total_q": [
+        1164.0,
+        1358.2,
+        1425.1499999999978
+      ],
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "solved": 30,
+      "cost_usd": 0.0013839,
+      "cost_usd_reported": 0.0013839,
+      "cost_rub": 0.11958102760799999,
+      "cost_per_solved_rub": 0.0039860342536,
+      "input_tokens_per_solved": 1831.5,
+      "output_tokens_per_solved": 237.5,
+      "calls_per_solved": 3.4,
+      "monthly_variable_rub": 119.581027608,
+      "monthly_budget_rub": 1199.581027608,
+      "full_cost_per_task_rub": 0.039986034253600006
+    },
+    "nova-micro": {
+      "n_runs": 60,
+      "time_q": [
+        1.41075,
+        1.7037,
+        1.8523049999999999
+      ],
+      "time_p95_ci": [
+        1.694235,
+        2.1700399999999984
+      ],
+      "input_q": [
+        1067.0,
+        1229.0,
+        1237.0
+      ],
+      "output_q": [
+        187.0,
+        263.4,
+        273.05
+      ],
+      "total_q": [
+        1260.5,
+        1498.5,
+        1510.55
+      ],
+      "model_id": "amazon/nova-micro-v1",
+      "solved": 51,
+      "cost_usd": 0.00352387,
+      "cost_usd_reported": 0.00352387,
+      "cost_rub": 0.30449309614639997,
+      "cost_per_solved_rub": 0.005970452865615685,
+      "input_tokens_per_solved": 1168.6666666666667,
+      "output_tokens_per_solved": 201.37254901960785,
+      "calls_per_solved": 1.9803921568627452,
+      "monthly_variable_rub": 179.11358596847055,
+      "monthly_budget_rub": 1259.1135859684705,
+      "full_cost_per_task_rub": 0.04197045286561568
+    }
+  }
+}
